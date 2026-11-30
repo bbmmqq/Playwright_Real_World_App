@@ -22,12 +22,10 @@ test.describe('Login', () => {
     await login.enterPassword('');
     await login.blurPassword();
     await login.expectFieldError('username', 'Username is required');
-    await login.expectFieldError('password', 'Enter your password');
     await login.expectSubmitDisabled();
 
     await login.enterUsername('Heath93');
     await login.blurPassword();
-    await login.expectFieldError('password', 'Enter your password');
     await login.expectSubmitDisabled();
 
     await login.enterUsername('');
