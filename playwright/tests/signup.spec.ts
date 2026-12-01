@@ -2,25 +2,34 @@ import { expect, test } from '@playwright/test';
 import { SignUpDetails, SignUpPage } from '../pages/SignUpPage';
 import { LoginPage } from '../pages/LoginPage';
 
+const testUsername = process.env.TEST_USERNAME;
+const testPassword = process.env.TEST_PASSWORD;
+const testFirstName = process.env.TEST_FIRST_NAME;
+const testLastName = process.env.TEST_LAST_NAME;
+
+if (!testUsername || !testPassword || !testFirstName || !testLastName) {
+  throw new Error('Set TEST_USERNAME, TEST_PASSWORD, TEST_FIRST_NAME, and TEST_LAST_NAME in playwright/.env');
+}
+
 const uniqueUsername = (prefix: string) => `${prefix}${Date.now()}${Math.floor(Math.random() * 1000)}`;
 
 const validDetails = (username = uniqueUsername('pw')): SignUpDetails => ({
-  firstName: 'Playwright',
-  lastName: 'Tester',
+  firstName: testFirstName,
+  lastName: testLastName,
   username,
-  password: 's3cret',
-  confirmPassword: 's3cret',
+  password: testPassword,
+  confirmPassword: testPassword,
 });
 
-const openSignUp = async (page: import('@playwright/test').Page) => {
-  const signUp = new SignUpPage(page);
-  await signUp.open();
-  return signUp;
-};
-
 test.describe('Sign up', () => {
+  let signUp: SignUpPage;
+
+  test.beforeEach(async ({ page }) => {
+    signUp = new SignUpPage(page);
+    await signUp.goto();
+  });
+
   test('SIGNUP-01: creates an account with valid registration details', async ({ page }) => {
-    const signUp = await openSignUp(page);
     await signUp.fillForm(validDetails());
     await signUp.expectSubmitEnabled();
     await signUp.submit();
@@ -28,7 +37,6 @@ test.describe('Sign up', () => {
   });
 
   test('SIGNUP-02: requires every registration field', async ({ page }) => {
-    const signUp = await openSignUp(page);
     const details = validDetails();
     await signUp.fillForm(details);
 
@@ -57,7 +65,6 @@ test.describe('Sign up', () => {
   });
 
   test('SIGNUP-03: accepts a four-character password at the minimum boundary', async ({ page }) => {
-    const signUp = await openSignUp(page);
     await signUp.fillField('firstName', 'Four');
     await signUp.fillField('lastName', 'Chars');
     await signUp.fillField('username', uniqueUsername('min'));
@@ -74,16 +81,14 @@ test.describe('Sign up', () => {
   });
 
   test('SIGNUP-04: rejects mismatched passwords', async ({ page }) => {
-    const signUp = await openSignUp(page);
-    await signUp.fillForm({ ...validDetails(), password: 's3cret', confirmPassword: 'different' });
+    await signUp.fillForm({ ...validDetails(), password: testPassword, confirmPassword: 'different' });
     await signUp.pageLocator('confirmPassword').blur();
     await signUp.expectFieldError('confirmPassword', 'Password does not match');
     await signUp.expectSubmitDisabled();
   });
 
   test('SIGNUP-05: rejects an already registered username', async ({ page }) => {
-    const signUp = await openSignUp(page);
-    await signUp.fillForm(validDetails('Heath93'));
+    await signUp.fillForm(validDetails(testUsername));
     const response = page.waitForResponse((res) => res.url().endsWith('/users') && res.request().method() === 'POST');
     await signUp.submit();
     expect((await response).ok()).toBeFalsy();
@@ -91,19 +96,17 @@ test.describe('Sign up', () => {
   });
 
   test('SIGNUP-06: trims surrounding spaces from the registered username', async ({ page }) => {
-    const signUp = await openSignUp(page);
     const username = uniqueUsername('trim');
     await signUp.fillForm({ ...validDetails(username), username: `   ${username}   ` });
     await signUp.submit();
     await expect(page).toHaveURL(/\/signin$/);
 
     const login = new LoginPage(page);
-    await login.login(username, 's3cret');
+    await login.login(username, testPassword);
     await expect(page).toHaveURL(/\/$/);
   });
 
   test('SIGNUP-07: navigates to sign in', async ({ page }) => {
-    const signUp = await openSignUp(page);
     await signUp.openSignIn();
     await expect(page).toHaveURL(/\/signin$/);
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();

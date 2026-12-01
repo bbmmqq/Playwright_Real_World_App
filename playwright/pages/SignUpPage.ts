@@ -24,7 +24,7 @@ export class SignUpPage extends BasePage {
   confirmPasswordError = this.page.locator('#confirmPassword-helper-text');
   signInLink = this.page.getByRole('link', { name: 'Have an account? Sign In' });
 
-  async open() {
+  async goto() {
     await this.navigate('/signup');
   }
 
@@ -97,6 +97,6 @@ export class SignUpPage extends BasePage {
   }
 
   async openSignIn() {
-    await this.signInLink.evaluate((link) => (link as HTMLAnchorElement).click());
+    await this.signInLink.press('Enter');
   }
 }

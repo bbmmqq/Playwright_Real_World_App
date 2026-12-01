@@ -10,7 +10,7 @@ export class LoginPage extends BasePage {
   usernameError = this.page.locator('#username-helper-text');
   passwordError = this.page.locator('#password-helper-text');
 
-  async open() {
+  async goto() {
     await this.navigate('/signin');
   }
 
@@ -57,6 +57,6 @@ export class LoginPage extends BasePage {
   }
 
   async openSignUp() {
-    await this.signUpLink.evaluate((link) => (link as HTMLAnchorElement).click());
+    await this.signUpLink.press('Enter');
   }
 }
