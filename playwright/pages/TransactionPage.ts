@@ -1,16 +1,16 @@
 import { BasePage } from './BasePage';
 
 export class TransactionPage extends BasePage {
-  newTransactionButton = this.page.locator('[data-test="nav-top-new-transaction"]');
-  friendsList = this.page.locator('[data-test="users-list"]');
-  friendItems = this.page.locator('[data-test^="user-list-item-"]');
-  amountInput = this.page.locator('[data-test="transaction-create-amount-input"] input');
-  noteInput = this.page.locator('[data-test="transaction-create-description-input"] input');
+  newTransactionButton = this.page.getByRole('button', { name: 'New' });
+  friendsList = this.page.getByRole('list');
+  friendItems = this.friendsList.getByRole('listitem');
+  amountInput = this.page.getByRole('textbox').nth(0);
+  noteInput = this.page.getByRole('textbox').nth(1);
   transactionForm = this.page.locator('[data-test="transaction-create-form"]');
-  payButton = this.page.locator('[data-test="transaction-create-submit-payment"]');
-  requestButton = this.page.locator('[data-test="transaction-create-submit-request"]');
-  successMessage = this.page.locator('[data-test="alert-bar-success"]');
-  returnToTransactionsButton = this.page.locator('[data-test="new-transaction-return-to-transactions"]');
+  payButton = this.page.getByRole('button', { name: 'Pay' });
+  requestButton = this.page.getByRole('button', { name: 'Request' });
+  successMessage = this.page.getByRole('alert');
+  returnToTransactionsButton = this.page.getByRole('button', { name: 'Return To Transactions' });
   senderBalance = this.page.locator('[data-test="sidenav-user-balance"]');
 
   async goto() {

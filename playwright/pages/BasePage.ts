@@ -1,7 +1,7 @@
 import { expect, Locator, Page } from '@playwright/test';
 
 export class BasePage {
-  constructor(protected readonly page: Page) {}
+  constructor(protected readonly page: Page) { }
 
   async navigate(url: string) {
     await this.page.goto(url);
@@ -13,6 +13,10 @@ export class BasePage {
 
   async fill(locator: Locator, value: string) {
     await locator.fill(value);
+  }
+
+  protected fieldError(testId: string) {
+    return this.page.locator(`[data-test="${testId}"]`).getByRole('paragraph');
   }
 
   async isVisible(locator: Locator) {
