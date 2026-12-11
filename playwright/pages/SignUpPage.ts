@@ -10,18 +10,18 @@ export type SignUpDetails = {
 };
 
 export class SignUpPage extends BasePage {
-  firstNameInput = this.page.locator('[data-test="signup-first-name"] input');
-  lastNameInput = this.page.locator('[data-test="signup-last-name"] input');
-  usernameInput = this.page.locator('[data-test="signup-username"] input');
-  passwordInput = this.page.locator('[data-test="signup-password"] input');
-  confirmPasswordInput = this.page.locator('[data-test="signup-confirmPassword"] input');
-  signUpButton = this.page.locator('[data-test="signup-submit"]');
-  signUpTitle = this.page.locator('[data-test="signup-title"]');
-  firstNameError = this.page.locator('#firstName-helper-text');
-  lastNameError = this.page.locator('#lastName-helper-text');
-  usernameError = this.page.locator('#username-helper-text');
-  passwordError = this.page.locator('#password-helper-text');
-  confirmPasswordError = this.page.locator('#confirmPassword-helper-text');
+  firstNameInput = this.page.getByRole('textbox', { name: 'First Name' });
+  lastNameInput = this.page.getByRole('textbox', { name: 'Last Name' });
+  usernameInput = this.page.getByRole('textbox', { name: 'Username' });
+  passwordInput = this.page.getByRole('textbox', { name: 'Password' });
+  confirmPasswordInput = this.page.getByRole('textbox', { name: 'Confirm Password' });
+  signUpButton = this.page.getByRole('button', { name: 'Sign Up' });
+  signUpTitle = this.page.getByRole('heading', { name: 'Sign Up' });
+  firstNameError = this.fieldError('signup-first-name');
+  lastNameError = this.fieldError('signup-last-name');
+  usernameError = this.fieldError('signup-username');
+  passwordError = this.fieldError('signup-password');
+  confirmPasswordError = this.fieldError('signup-confirmPassword');
   signInLink = this.page.getByRole('link', { name: 'Have an account? Sign In' });
 
   async goto() {

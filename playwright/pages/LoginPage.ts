@@ -2,13 +2,13 @@ import { expect } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class LoginPage extends BasePage {
-  usernameInput = this.page.locator('[data-test="signin-username"] input');
-  passwordInput = this.page.locator('[data-test="signin-password"] input');
-  signInButton = this.page.locator('[data-test="signin-submit"]');
-  signUpLink = this.page.locator('a[data-test="signup"]');
-  errorMessage = this.page.locator('[data-test="signin-error"]');
-  usernameError = this.page.locator('#username-helper-text');
-  passwordError = this.page.locator('#password-helper-text');
+  usernameInput = this.page.getByRole('textbox', { name: 'Username' });
+  passwordInput = this.page.getByRole('textbox', { name: 'Password' });
+  signInButton = this.page.getByRole('button', { name: 'Sign In' });
+  signUpLink = this.page.getByRole('link', { name: 'Sign Up' });
+  errorMessage = this.page.getByRole('alert');
+  usernameError = this.fieldError('signin-username');
+  passwordError = this.fieldError('signin-password');
 
   async goto() {
     await this.navigate('/signin');
